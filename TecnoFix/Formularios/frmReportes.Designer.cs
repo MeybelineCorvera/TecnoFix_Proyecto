@@ -4,7 +4,7 @@
     {
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.ComboBox cboReporte;
-        private System.Windows.Forms.Button btnExportar;
+        private System.Windows.Forms.Button btnExportarPdf;
         private System.Windows.Forms.Label lblResumen;
         private System.Windows.Forms.DataGridView dgvReporte;
 
@@ -20,28 +20,31 @@
         private void InitializeComponent()
         {
             this.cboReporte = new System.Windows.Forms.ComboBox();
-            this.btnExportar = new System.Windows.Forms.Button();
+            this.btnExportarPdf = new System.Windows.Forms.Button();
             this.lblResumen = new System.Windows.Forms.Label();
             this.dgvReporte = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.dgvReporte)).BeginInit();
             this.SuspendLayout();
 
+            // cboReporte
             this.cboReporte.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboReporte.FormattingEnabled = true;
             this.cboReporte.Location = new System.Drawing.Point(20, 20);
             this.cboReporte.Name = "cboReporte";
-            this.cboReporte.Size = new System.Drawing.Size(280, 24);
+            this.cboReporte.Size = new System.Drawing.Size(320, 24);
             this.cboReporte.TabIndex = 0;
             this.cboReporte.SelectedIndexChanged += new System.EventHandler(this.cboReporte_SelectedIndexChanged);
 
-            this.btnExportar.Location = new System.Drawing.Point(320, 18);
-            this.btnExportar.Name = "btnExportar";
-            this.btnExportar.Size = new System.Drawing.Size(130, 28);
-            this.btnExportar.TabIndex = 1;
-            this.btnExportar.Text = "Exportar a CSV";
-            this.btnExportar.UseVisualStyleBackColor = true;
-            this.btnExportar.Click += new System.EventHandler(this.btnExportar_Click);
+            // btnExportarPdf
+            this.btnExportarPdf.Location = new System.Drawing.Point(360, 19);
+            this.btnExportarPdf.Name = "btnExportarPdf";
+            this.btnExportarPdf.Size = new System.Drawing.Size(140, 26);
+            this.btnExportarPdf.TabIndex = 1;
+            this.btnExportarPdf.Text = "Exportar a PDF";
+            this.btnExportarPdf.UseVisualStyleBackColor = true;
+            this.btnExportarPdf.Click += new System.EventHandler(this.btnExportarPdf_Click);
 
+            // lblResumen
             this.lblResumen.AutoSize = true;
             this.lblResumen.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblResumen.Location = new System.Drawing.Point(20, 60);
@@ -50,6 +53,7 @@
             this.lblResumen.TabIndex = 2;
             this.lblResumen.Text = "Resumen:";
 
+            // dgvReporte
             this.dgvReporte.AllowUserToAddRows = false;
             this.dgvReporte.AllowUserToDeleteRows = false;
             this.dgvReporte.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
@@ -63,12 +67,13 @@
             this.dgvReporte.Size = new System.Drawing.Size(760, 340);
             this.dgvReporte.TabIndex = 3;
 
+            // frmReportes
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.dgvReporte);
             this.Controls.Add(this.lblResumen);
-            this.Controls.Add(this.btnExportar);
+            this.Controls.Add(this.btnExportarPdf);
             this.Controls.Add(this.cboReporte);
             this.Name = "frmReportes";
             this.Text = "Reportes del Sistema";
