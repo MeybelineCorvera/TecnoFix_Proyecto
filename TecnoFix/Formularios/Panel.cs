@@ -38,10 +38,9 @@ namespace TecnoFix.Formularios
         }
 
         //Aviso temporal para los modulos que faltan
-        private void EnDesarrollo(string modulo)
+        private void reportesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("El modulo de " + modulo + " esta en desarrollo.", "TecnoFix",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            AbrirFormulario(new frmReportes());
         }
 
         private void AbrirFormulario(Form frm)
@@ -76,11 +75,6 @@ namespace TecnoFix.Formularios
         private void usuariosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AbrirFormulario(new frmUsuarios());
-        }
-
-        private void reportesToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            EnDesarrollo("Reportes");
         }
 
         private void cerrarSesionToolStripMenuItem_Click(object sender, EventArgs e)
