@@ -218,5 +218,10 @@ namespace TecnoFix.Formularios
                 MessageBox.Show("No se puede eliminar: el tecnico tiene ordenes asociadas", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+
+        private void lblNota_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

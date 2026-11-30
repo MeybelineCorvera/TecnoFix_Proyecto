@@ -10,14 +10,13 @@ namespace TecnoFix.Repositorios
         //Devuelve el usuario si el nombre y la clave son correctos; si no, null
         public Usuario Validar(string nombreUser, string clave)
         {
-            string hash = Seguridad.CalcularHash(clave);
+            string hash = Seguridad.CalcularHash(clave); 
             using (var cn = ConexionBD.ObtenerConexion())
             {
                 return cn.Query<Usuario>(x => x.NombreUser == nombreUser && x.Clave == hash)
                          .FirstOrDefault();
             }
         }
-
         //Cambia la clave del propio usuario (guarda el hash) y quita la marca de "debe cambiarla"
         public void CambiarClave(int idUsuario, string nuevaClave)
         {

@@ -11,7 +11,6 @@ namespace TecnoFix.Clases
 
         //El administrador y el tecnico jefe ven y administran todo; el tecnico comun solo lo suyo
         public static bool VeTodo { get { return EsAdministrador || EsJefe; } }
-
         public static void Cerrar() { Actual = null; }
     }
 }

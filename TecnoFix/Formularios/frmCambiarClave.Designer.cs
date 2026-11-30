@@ -29,92 +29,96 @@
             this.btnGuardar = new System.Windows.Forms.Button();
             this.btnCancelar = new System.Windows.Forms.Button();
             this.SuspendLayout();
-            //
+            // 
             // lblTitulo
-            //
+            // 
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold);
             this.lblTitulo.Location = new System.Drawing.Point(20, 15);
             this.lblTitulo.Name = "lblTitulo";
-            this.lblTitulo.Size = new System.Drawing.Size(60, 17);
+            this.lblTitulo.Size = new System.Drawing.Size(179, 29);
             this.lblTitulo.TabIndex = 0;
             this.lblTitulo.Text = "Cambiar clave";
-            //
+            // 
             // lblAviso
-            //
+            // 
             this.lblAviso.AutoSize = true;
-            this.lblAviso.MaximumSize = new System.Drawing.Size(380, 0);
             this.lblAviso.Location = new System.Drawing.Point(20, 55);
+            this.lblAviso.MaximumSize = new System.Drawing.Size(380, 0);
             this.lblAviso.Name = "lblAviso";
-            this.lblAviso.Size = new System.Drawing.Size(60, 17);
+            this.lblAviso.Size = new System.Drawing.Size(0, 16);
             this.lblAviso.TabIndex = 1;
-            this.lblAviso.Text = "";
-            //
+            // 
             // lblActual
-            //
+            // 
             this.lblActual.AutoSize = true;
+            this.lblActual.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblActual.Location = new System.Drawing.Point(20, 115);
             this.lblActual.Name = "lblActual";
-            this.lblActual.Size = new System.Drawing.Size(60, 17);
+            this.lblActual.Size = new System.Drawing.Size(93, 16);
             this.lblActual.TabIndex = 2;
             this.lblActual.Text = "Clave actual";
-            //
+            // 
             // txtActual
-            //
+            // 
             this.txtActual.Location = new System.Drawing.Point(170, 112);
             this.txtActual.MaxLength = 50;
-            this.txtActual.UseSystemPasswordChar = true;
             this.txtActual.Name = "txtActual";
             this.txtActual.Size = new System.Drawing.Size(220, 22);
             this.txtActual.TabIndex = 3;
-            //
+            this.txtActual.UseSystemPasswordChar = true;
+            // 
             // lblNueva
-            //
+            // 
             this.lblNueva.AutoSize = true;
+            this.lblNueva.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNueva.Location = new System.Drawing.Point(20, 155);
             this.lblNueva.Name = "lblNueva";
-            this.lblNueva.Size = new System.Drawing.Size(60, 17);
+            this.lblNueva.Size = new System.Drawing.Size(93, 16);
             this.lblNueva.TabIndex = 4;
             this.lblNueva.Text = "Clave nueva";
-            //
+            // 
             // txtNueva
-            //
+            // 
             this.txtNueva.Location = new System.Drawing.Point(170, 152);
             this.txtNueva.MaxLength = 50;
-            this.txtNueva.UseSystemPasswordChar = true;
             this.txtNueva.Name = "txtNueva";
             this.txtNueva.Size = new System.Drawing.Size(220, 22);
             this.txtNueva.TabIndex = 5;
-            //
+            this.txtNueva.UseSystemPasswordChar = true;
+            // 
             // lblConfirmar
-            //
+            // 
             this.lblConfirmar.AutoSize = true;
+            this.lblConfirmar.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblConfirmar.Location = new System.Drawing.Point(20, 195);
             this.lblConfirmar.Name = "lblConfirmar";
-            this.lblConfirmar.Size = new System.Drawing.Size(60, 17);
+            this.lblConfirmar.Size = new System.Drawing.Size(115, 16);
             this.lblConfirmar.TabIndex = 6;
             this.lblConfirmar.Text = "Confirmar clave";
-            //
+            // 
             // txtConfirmar
-            //
+            // 
             this.txtConfirmar.Location = new System.Drawing.Point(170, 192);
             this.txtConfirmar.MaxLength = 50;
-            this.txtConfirmar.UseSystemPasswordChar = true;
             this.txtConfirmar.Name = "txtConfirmar";
             this.txtConfirmar.Size = new System.Drawing.Size(220, 22);
             this.txtConfirmar.TabIndex = 7;
-            //
+            this.txtConfirmar.UseSystemPasswordChar = true;
+            // 
             // lblRequisito
-            //
+            // 
             this.lblRequisito.AutoSize = true;
+            this.lblRequisito.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRequisito.Location = new System.Drawing.Point(20, 232);
             this.lblRequisito.Name = "lblRequisito";
-            this.lblRequisito.Size = new System.Drawing.Size(60, 17);
+            this.lblRequisito.Size = new System.Drawing.Size(304, 16);
             this.lblRequisito.TabIndex = 8;
             this.lblRequisito.Text = "La clave nueva debe tener al menos 6 caracteres.";
-            //
+            // 
             // btnGuardar
-            //
+            // 
+            this.btnGuardar.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnGuardar.Location = new System.Drawing.Point(170, 265);
             this.btnGuardar.Name = "btnGuardar";
             this.btnGuardar.Size = new System.Drawing.Size(130, 34);
@@ -122,9 +126,11 @@
             this.btnGuardar.Text = "Cambiar clave";
             this.btnGuardar.UseVisualStyleBackColor = true;
             this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
-            //
+            // 
             // btnCancelar
-            //
+            // 
+            this.btnCancelar.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancelar.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancelar.Location = new System.Drawing.Point(310, 265);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size = new System.Drawing.Size(80, 34);
@@ -132,9 +138,9 @@
             this.btnCancelar.Text = "Cancelar";
             this.btnCancelar.UseVisualStyleBackColor = true;
             this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
-            //
+            // 
             // frmCambiarClave
-            //
+            // 
             this.AcceptButton = this.btnGuardar;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -160,6 +166,7 @@
             this.Load += new System.EventHandler(this.frmCambiarClave_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         #endregion
