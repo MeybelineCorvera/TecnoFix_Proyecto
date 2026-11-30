@@ -93,6 +93,7 @@ namespace TecnoFix.Formularios
             this.cboRol.FormattingEnabled = true;
             this.cboRol.Items.AddRange(new object[] {
             "Administrador",
+            "Tecnico Jefe",
             "Tecnico"});
             this.cboRol.Name = "cboRol";
             this.cboRol.Size = new System.Drawing.Size(230, 24);
@@ -101,15 +102,15 @@ namespace TecnoFix.Formularios
             // lblNota
             //
             this.lblNota.AutoSize = true;
-            this.lblNota.Location = new System.Drawing.Point(20, 195);
+            this.lblNota.Location = new System.Drawing.Point(20, 190);
             this.lblNota.Name = "lblNota";
             this.lblNota.Size = new System.Drawing.Size(60, 17);
             this.lblNota.TabIndex = 7;
-            this.lblNota.Text = "Al editar, deje la clave vacia para conservarla.";
+            this.lblNota.Text = "Al crear: el usuario cambia esta clave al ingresar.\nAl editar: deje la clave vacia para conservarla\no escriba una nueva para restablecerla.";
             //
             // btnGuardar
             //
-            this.btnGuardar.Location = new System.Drawing.Point(20, 235);
+            this.btnGuardar.Location = new System.Drawing.Point(20, 275);
             this.btnGuardar.Name = "btnGuardar";
             this.btnGuardar.Size = new System.Drawing.Size(100, 34);
             this.btnGuardar.TabIndex = 8;
@@ -119,7 +120,7 @@ namespace TecnoFix.Formularios
             //
             // btnNuevo
             //
-            this.btnNuevo.Location = new System.Drawing.Point(130, 235);
+            this.btnNuevo.Location = new System.Drawing.Point(130, 275);
             this.btnNuevo.Name = "btnNuevo";
             this.btnNuevo.Size = new System.Drawing.Size(100, 34);
             this.btnNuevo.TabIndex = 9;
@@ -129,7 +130,7 @@ namespace TecnoFix.Formularios
             //
             // btnEliminar
             //
-            this.btnEliminar.Location = new System.Drawing.Point(240, 235);
+            this.btnEliminar.Location = new System.Drawing.Point(240, 275);
             this.btnEliminar.Name = "btnEliminar";
             this.btnEliminar.Size = new System.Drawing.Size(100, 34);
             this.btnEliminar.TabIndex = 10;

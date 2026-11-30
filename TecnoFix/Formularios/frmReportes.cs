@@ -24,9 +24,9 @@ namespace TecnoFix.Formularios
 
         private void frmReportes_Load(object sender, EventArgs e)
         {
-            if (!Sesion.EsAdministrador)
+            if (!Sesion.VeTodo)
             {
-                MessageBox.Show("Acceso denegado. Solo los administradores pueden ver los reportes.",
+                MessageBox.Show("Acceso denegado. Solo el administrador y el tecnico jefe pueden ver los reportes.",
                     "TecnoFix", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 this.Close();
                 return;

@@ -1,7 +1,8 @@
 -- =====================================================================
 -- TecnoFix San Miguel Centro - Sistema de gestion de solicitudes de mantenimiento
 -- Ejecutar completo en SQL Server Management Studio (SSMS)
--- CAMBIOS: Tecnico.IdUsuario (opcional) y OrdenServicio.IdUsuario (obligatorio)
+-- CAMBIOS: Tecnico.IdUsuario (opcional), OrdenServicio.IdUsuario (obligatorio),
+--          rol 'Tecnico Jefe' y Usuario.DebeCambiarClave (cambio de clave al ingresar)
 -- =====================================================================
 
 CREATE DATABASE TecnoFixD_B;
@@ -33,7 +34,8 @@ CREATE TABLE Usuario (
     Id         INT IDENTITY(1,1) PRIMARY KEY,
     NombreUser NVARCHAR(50) NOT NULL UNIQUE,
     Clave      VARCHAR(64)  NOT NULL,   -- hash SHA-256 en hexadecimal, NO texto plano
-    Rol        NVARCHAR(20) NOT NULL CHECK (Rol IN ('Administrador','Tecnico'))
+    Rol        NVARCHAR(20) NOT NULL CHECK (Rol IN ('Administrador','Tecnico','Tecnico Jefe')),   -- NUEVO: Tecnico Jefe
+    DebeCambiarClave BIT NOT NULL DEFAULT 0   -- NUEVO: 1 = clave temporal, debe cambiarla al ingresar
 );
 GO
 
@@ -79,16 +81,18 @@ GO
 -- Usuarios de prueba (cambiar las claves antes de la entrega final)
 --   admin   / admin123
 --   tecnico / tecnico123
+--   jefe    / jefe123   (Tecnico Jefe, ligado a ANA RIVERA)
 INSERT INTO Usuario (NombreUser, Clave, Rol) VALUES
  ('admin',   CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'admin123'),   2), 'Administrador'),
- ('tecnico', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'tecnico123'), 2), 'Tecnico');
+ ('tecnico', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'tecnico123'), 2), 'Tecnico'),
+ ('jefe',    CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'jefe123'),    2), 'Tecnico Jefe');
 GO
 
 -- Datos de ejemplo para probar formularios, filtros y reportes
--- CAMBIO: el usuario 'tecnico' (Id 2) queda ligado al tecnico CARLOS MARTINEZ
+-- El usuario 'tecnico' (Id 2) queda ligado a CARLOS MARTINEZ y el usuario 'jefe' (Id 3) a ANA RIVERA
 INSERT INTO Tecnico (Nombre, Telefono, IdUsuario) VALUES
  ('CARLOS MARTINEZ', '70000001', 2),
- ('ANA RIVERA',      '70000002', NULL),
+ ('ANA RIVERA',      '70000002', 3),        -- Tecnico Jefe (usuario 'jefe')
  ('JOSE HERNANDEZ',  NULL,       NULL);
 
 INSERT INTO Cliente (Nombre, Apellido, Telefono, Correo) VALUES
