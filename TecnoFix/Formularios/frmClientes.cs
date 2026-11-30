@@ -16,7 +16,7 @@ namespace TecnoFix.Formularios
         {
             InitializeComponent();
         }
-
+        
         private void frmClientes_Load(object sender, EventArgs e)
         {
             Notificador.DatosCambiaron += CargarGrid;   //se actualiza solo al guardar
