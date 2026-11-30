@@ -34,47 +34,48 @@ namespace TecnoFix.Formularios
             this.dgvEquipos = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEquipos)).BeginInit();
             this.SuspendLayout();
-            //
+            // 
             // lblTitulo
-            //
+            // 
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold);
             this.lblTitulo.Location = new System.Drawing.Point(20, 15);
             this.lblTitulo.Name = "lblTitulo";
-            this.lblTitulo.Size = new System.Drawing.Size(60, 17);
+            this.lblTitulo.Size = new System.Drawing.Size(250, 29);
             this.lblTitulo.TabIndex = 0;
             this.lblTitulo.Text = "Registro de equipos";
-            //
+            // 
             // lblCliente
-            //
+            // 
             this.lblCliente.AutoSize = true;
+            this.lblCliente.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCliente.Location = new System.Drawing.Point(20, 73);
             this.lblCliente.Name = "lblCliente";
-            this.lblCliente.Size = new System.Drawing.Size(60, 17);
+            this.lblCliente.Size = new System.Drawing.Size(55, 16);
             this.lblCliente.TabIndex = 1;
             this.lblCliente.Text = "Cliente";
-            //
+            // 
             // cboCliente
-            //
-            this.cboCliente.Location = new System.Drawing.Point(110, 70);
+            // 
             this.cboCliente.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboCliente.FormattingEnabled = true;
+            this.cboCliente.Location = new System.Drawing.Point(110, 70);
             this.cboCliente.Name = "cboCliente";
             this.cboCliente.Size = new System.Drawing.Size(230, 24);
             this.cboCliente.TabIndex = 2;
-            //
+            // 
             // lblTipo
-            //
+            // 
             this.lblTipo.AutoSize = true;
+            this.lblTipo.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTipo.Location = new System.Drawing.Point(20, 113);
             this.lblTipo.Name = "lblTipo";
-            this.lblTipo.Size = new System.Drawing.Size(60, 17);
+            this.lblTipo.Size = new System.Drawing.Size(39, 16);
             this.lblTipo.TabIndex = 3;
             this.lblTipo.Text = "Tipo";
-            //
+            // 
             // cboTipo
-            //
-            this.cboTipo.Location = new System.Drawing.Point(110, 110);
+            // 
             this.cboTipo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTipo.FormattingEnabled = true;
             this.cboTipo.Items.AddRange(new object[] {
@@ -84,66 +85,71 @@ namespace TecnoFix.Formularios
             "All in one",
             "Monitor",
             "Otro"});
+            this.cboTipo.Location = new System.Drawing.Point(110, 110);
             this.cboTipo.Name = "cboTipo";
             this.cboTipo.Size = new System.Drawing.Size(230, 24);
             this.cboTipo.TabIndex = 4;
-            //
+            // 
             // lblMarca
-            //
+            // 
             this.lblMarca.AutoSize = true;
+            this.lblMarca.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMarca.Location = new System.Drawing.Point(20, 153);
             this.lblMarca.Name = "lblMarca";
-            this.lblMarca.Size = new System.Drawing.Size(60, 17);
+            this.lblMarca.Size = new System.Drawing.Size(50, 16);
             this.lblMarca.TabIndex = 5;
             this.lblMarca.Text = "Marca";
-            //
+            // 
             // txtMarca
-            //
+            // 
             this.txtMarca.Location = new System.Drawing.Point(110, 150);
             this.txtMarca.MaxLength = 50;
             this.txtMarca.Name = "txtMarca";
             this.txtMarca.Size = new System.Drawing.Size(230, 22);
             this.txtMarca.TabIndex = 6;
             this.txtMarca.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtMarca_KeyPress);
-            //
+            // 
             // lblModelo
-            //
+            // 
             this.lblModelo.AutoSize = true;
+            this.lblModelo.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblModelo.Location = new System.Drawing.Point(20, 193);
             this.lblModelo.Name = "lblModelo";
-            this.lblModelo.Size = new System.Drawing.Size(60, 17);
+            this.lblModelo.Size = new System.Drawing.Size(59, 16);
             this.lblModelo.TabIndex = 7;
             this.lblModelo.Text = "Modelo";
-            //
+            // 
             // txtModelo
-            //
+            // 
             this.txtModelo.Location = new System.Drawing.Point(110, 190);
             this.txtModelo.MaxLength = 50;
             this.txtModelo.Name = "txtModelo";
             this.txtModelo.Size = new System.Drawing.Size(230, 22);
             this.txtModelo.TabIndex = 8;
             this.txtModelo.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtModelo_KeyPress);
-            //
+            // 
             // lblSerie
-            //
+            // 
             this.lblSerie.AutoSize = true;
+            this.lblSerie.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSerie.Location = new System.Drawing.Point(20, 233);
             this.lblSerie.Name = "lblSerie";
-            this.lblSerie.Size = new System.Drawing.Size(60, 17);
+            this.lblSerie.Size = new System.Drawing.Size(44, 16);
             this.lblSerie.TabIndex = 9;
             this.lblSerie.Text = "Serie";
-            //
+            // 
             // txtSerie
-            //
+            // 
             this.txtSerie.Location = new System.Drawing.Point(110, 230);
             this.txtSerie.MaxLength = 50;
             this.txtSerie.Name = "txtSerie";
             this.txtSerie.Size = new System.Drawing.Size(230, 22);
             this.txtSerie.TabIndex = 10;
             this.txtSerie.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtSerie_KeyPress);
-            //
+            // 
             // btnGuardar
-            //
+            // 
+            this.btnGuardar.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnGuardar.Location = new System.Drawing.Point(20, 285);
             this.btnGuardar.Name = "btnGuardar";
             this.btnGuardar.Size = new System.Drawing.Size(100, 34);
@@ -151,9 +157,10 @@ namespace TecnoFix.Formularios
             this.btnGuardar.Text = "Guardar";
             this.btnGuardar.UseVisualStyleBackColor = true;
             this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
-            //
+            // 
             // btnNuevo
-            //
+            // 
+            this.btnNuevo.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnNuevo.Location = new System.Drawing.Point(130, 285);
             this.btnNuevo.Name = "btnNuevo";
             this.btnNuevo.Size = new System.Drawing.Size(100, 34);
@@ -161,9 +168,10 @@ namespace TecnoFix.Formularios
             this.btnNuevo.Text = "Nuevo";
             this.btnNuevo.UseVisualStyleBackColor = true;
             this.btnNuevo.Click += new System.EventHandler(this.btnNuevo_Click);
-            //
+            // 
             // btnEliminar
-            //
+            // 
+            this.btnEliminar.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEliminar.Location = new System.Drawing.Point(240, 285);
             this.btnEliminar.Name = "btnEliminar";
             this.btnEliminar.Size = new System.Drawing.Size(100, 34);
@@ -171,11 +179,11 @@ namespace TecnoFix.Formularios
             this.btnEliminar.Text = "Eliminar";
             this.btnEliminar.UseVisualStyleBackColor = true;
             this.btnEliminar.Click += new System.EventHandler(this.btnEliminar_Click);
-            //
+            // 
             // dgvEquipos
-            //
-            this.dgvEquipos.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            // 
+            this.dgvEquipos.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvEquipos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvEquipos.Location = new System.Drawing.Point(370, 70);
@@ -185,9 +193,9 @@ namespace TecnoFix.Formularios
             this.dgvEquipos.Size = new System.Drawing.Size(510, 430);
             this.dgvEquipos.TabIndex = 14;
             this.dgvEquipos.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvEquipos_CellDoubleClick);
-            //
+            // 
             // frmEquipos
-            //
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(900, 520);
@@ -213,6 +221,7 @@ namespace TecnoFix.Formularios
             ((System.ComponentModel.ISupportInitialize)(this.dgvEquipos)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         #endregion

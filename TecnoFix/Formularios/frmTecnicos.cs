@@ -39,14 +39,14 @@ namespace TecnoFix.Formularios
             Notificador.DatosCambiaron -= CargarGrid;
         }
 
-        // Llena el combo con los usuarios de rol Tecnico que no estan ligados a otro tecnico
+        // Llena el combo con los usuarios de rol Tecnico o Tecnico Jefe que no estan ligados a otro tecnico
         private void CargarUsuarios()
         {
             List<Tecnico> tecnicos = repo.ObtenerTodos().ToList();
             List<ItemCombo> lista = new List<ItemCombo> { new ItemCombo { Id = 0, Texto = "Sin usuario" } };
 
             lista.AddRange(new UsuarioRepositorio().ObtenerTodos()
-                .Where(u => u.Rol == "Tecnico" &&
+                .Where(u => (u.Rol == "Tecnico" || u.Rol == "Tecnico Jefe") &&
                             !tecnicos.Any(t => t.IdUsuario == u.Id && (tecnicoActual == null || t.Id != tecnicoActual.Id)))
                 .Select(u => new ItemCombo { Id = u.Id, Texto = u.NombreUser }));
 
@@ -217,6 +217,11 @@ namespace TecnoFix.Formularios
                 // Falla por llave foranea: el tecnico tiene ordenes
                 MessageBox.Show("No se puede eliminar: el tecnico tiene ordenes asociadas", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        private void lblNota_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

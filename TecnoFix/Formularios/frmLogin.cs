@@ -37,6 +37,22 @@ namespace TecnoFix.Formularios
                 }
 
                 Sesion.Actual = encontrado;
+
+                //Clave temporal dada por el administrador: debe cambiarla antes de entrar
+                if (encontrado.DebeCambiarClave)
+                {
+                    using (frmCambiarClave cambio = new frmCambiarClave(true))
+                    {
+                        if (cambio.ShowDialog(this) != DialogResult.OK)
+                        {
+                            Sesion.Cerrar();
+                            txtClave.Clear();
+                            txtClave.Focus();
+                            return;
+                        }
+                    }
+                }
+
                 DialogResult = DialogResult.OK;
                 Close();
             }

@@ -14,6 +14,7 @@ namespace TecnoFix.Formularios
         private readonly EquipoRepositorio repoEquipos = new EquipoRepositorio();
         private OrdenServicio seleccionado = null;
         private bool cargando = true;   //evita que los combos disparen eventos mientras se llenan
+        private int idMiTecnico = 0;     //tecnico ligado al usuario que inicio sesion (0 = ninguno)
 
         public frmOrdenes()
         {
@@ -25,16 +26,36 @@ namespace TecnoFix.Formularios
             Notificador.DatosCambiaron += CargarGrid;
             btnEliminar.Enabled = Sesion.EsAdministrador;
 
+            //Tecnico que corresponde al usuario que inicio sesion
+            if (Sesion.HayUsuario)
+            {
+                Tecnico miTecnico = new TecnicoRepositorio().ObtenerPorUsuario(Sesion.Actual.Id);
+                if (miTecnico != null) idMiTecnico = miTecnico.Id;
+            }
+
             //Clientes
             cboCliente.DisplayMember = "Texto";
             cboCliente.ValueMember = "Id";
             cboCliente.DataSource = new ClienteRepositorio().ObtenerTodos()
                 .Select(c => new ItemCombo { Id = c.Id, Texto = c.NombreCompleto + " - " + c.Telefono }).ToList();
 
-            //Tecnicos (Id 0 = sin asignar)
-            List<ItemCombo> tecnicos = new List<ItemCombo> { new ItemCombo { Id = 0, Texto = "Sin asignar" } };
-            tecnicos.AddRange(new TecnicoRepositorio().ObtenerTodos()
-                .Select(t => new ItemCombo { Id = t.Id, Texto = t.Nombre }));
+            //Tecnicos (Id 0 = sin asignar). El administrador y el tecnico jefe pueden asignar a cualquiera.
+            //El tecnico comun solo se ve a si mismo y el combo queda bloqueado: la orden siempre queda a su nombre.
+            List<ItemCombo> tecnicos = new List<ItemCombo>();
+            if (Sesion.VeTodo)
+            {
+                tecnicos.Add(new ItemCombo { Id = 0, Texto = "Sin asignar" });
+                tecnicos.AddRange(new TecnicoRepositorio().ObtenerTodos()
+                    .Select(t => new ItemCombo { Id = t.Id, Texto = t.Nombre }));
+            }
+            else
+            {
+                Tecnico propio = idMiTecnico == 0 ? null : new TecnicoRepositorio().ObtenerPorId(idMiTecnico);
+                tecnicos.Add(propio == null
+                    ? new ItemCombo { Id = 0, Texto = "Sin tecnico vinculado" }
+                    : new ItemCombo { Id = propio.Id, Texto = propio.Nombre });
+                cboTecnico.Enabled = false;
+            }
             cboTecnico.DisplayMember = "Texto";
             cboTecnico.ValueMember = "Id";
             cboTecnico.DataSource = tecnicos;
@@ -101,6 +122,10 @@ namespace TecnoFix.Formularios
         {
             List<OrdenDetalle> lista = repo.ObtenerDetalle();
 
+            //El tecnico comun solo ve las ordenes asignadas a el; el administrador y el jefe ven todas
+            if (!Sesion.VeTodo)
+                lista = lista.Where(o => idMiTecnico != 0 && o.IdTecnico == idMiTecnico).ToList();
+
             int idFiltro = cboFiltro.SelectedValue == null ? 0 : (int)cboFiltro.SelectedValue;
             if (idFiltro != 0) lista = lista.Where(o => o.IdEstado == idFiltro).ToList();
 
@@ -150,6 +175,17 @@ namespace TecnoFix.Formularios
 
             int idEstado = (int)cboEstado.SelectedValue;
             int idTecnico = (int)cboTecnico.SelectedValue;
+
+            //El tecnico comun no elige tecnico: la orden queda asignada a el automaticamente
+            if (!Sesion.VeTodo)
+            {
+                if (idMiTecnico == 0)
+                {
+                    Aviso("Su usuario no esta ligado a ningun tecnico. Pida al administrador que lo vincule en el modulo Tecnicos.");
+                    return;
+                }
+                idTecnico = idMiTecnico;
+            }
 
             //una orden no avanza de "Recibido" sin tecnico responsable
             if (idEstado != EstadoOrden.Recibido && idTecnico == 0)
@@ -244,13 +280,7 @@ namespace TecnoFix.Formularios
             cboCliente.SelectedIndex = -1;
             cboEquipo.DataSource = null;
             //Si quien inicio sesion es un tecnico con cuenta vinculada, se preselecciona como responsable
-            int idTecnico = 0;
-            if (Sesion.HayUsuario)
-            {
-                Tecnico propio = new TecnicoRepositorio().ObtenerPorUsuario(Sesion.Actual.Id);
-                if (propio != null) idTecnico = propio.Id;
-            }
-            cboTecnico.SelectedValue = idTecnico;
+            cboTecnico.SelectedValue = idMiTecnico;
             cboEstado.SelectedValue = EstadoOrden.Recibido;
             txtFalla.Clear();
             txtDiagnostico.Clear();

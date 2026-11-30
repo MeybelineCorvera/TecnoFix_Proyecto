@@ -103,7 +103,8 @@ namespace TecnoFix.Formularios
                     {
                         NombreUser = usuario,
                         Clave = Seguridad.CalcularHash(clave),
-                        Rol = cboRol.Text
+                        Rol = cboRol.Text,
+                        DebeCambiarClave = true   //clave temporal: el usuario la cambia al ingresar
                     });
                     MessageBox.Show("Usuario guardado.", "TecnoFix",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -112,7 +113,11 @@ namespace TecnoFix.Formularios
                 {
                     seleccionado.NombreUser = usuario;
                     seleccionado.Rol = cboRol.Text;
-                    if (clave != "") seleccionado.Clave = Seguridad.CalcularHash(clave);
+                    if (clave != "")
+                    {
+                        seleccionado.Clave = Seguridad.CalcularHash(clave);
+                        seleccionado.DebeCambiarClave = true;   //si el admin restablece la clave, debe cambiarla al ingresar
+                    }
                     repo.Actualizar(seleccionado);
                     MessageBox.Show("Usuario actualizado.", "TecnoFix",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);

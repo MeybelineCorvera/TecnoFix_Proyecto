@@ -23,10 +23,11 @@ namespace TecnoFix.Formularios
                 lblUsuario.Text = texto;
             }
 
-            //El tecnico solo trabaja con clientes, equipos y ordenes
-            tecnicosToolStripMenuItem.Enabled = Sesion.EsAdministrador;
+            //Tecnico comun: solo clientes, equipos y ordenes (las suyas).
+            //Tecnico jefe: ademas Tecnicos y Reportes. Usuarios: SOLO el administrador.
+            tecnicosToolStripMenuItem.Enabled = Sesion.VeTodo;
+            reportesToolStripMenuItem.Enabled = Sesion.VeTodo;
             usuariosToolStripMenuItem.Enabled = Sesion.EsAdministrador;
-            reportesToolStripMenuItem.Enabled = Sesion.EsAdministrador;
         }
 
         private void CerrarFormularioActivo()
@@ -75,6 +76,15 @@ namespace TecnoFix.Formularios
         private void usuariosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             AbrirFormulario(new frmUsuarios());
+        }
+
+        //Todos los usuarios pueden cambiar su propia clave
+        private void cambiarClaveToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (frmCambiarClave cambio = new frmCambiarClave(false))
+            {
+                cambio.ShowDialog(this);
+            }
         }
 
         private void cerrarSesionToolStripMenuItem_Click(object sender, EventArgs e)
